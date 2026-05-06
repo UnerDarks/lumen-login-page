@@ -1,0 +1,93 @@
+<div class="hidden md:flex flex-col justify-start
+    w-full relative overflow-hidden
+    bg-linear-to-br from-indigo-700 via-blue-700 to-blue-600
+    p-6">
+
+    <!-- Grid -->
+    <div class="absolute inset-0
+        bg-[linear-gradient(rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px)]
+        bg-size[40px_40px]"></div>
+
+    <!-- Glow -->
+    <div class="absolute top-0 left-0 w-125 h-125 bg-cyan-400/20 rounded-full blur-3xl"></div>
+
+    <!-- Conteúdo -->
+    <div class="relative z-10 flex flex-col h-full p-10">
+
+        <!-- TOPO: Logo -->
+        <div class="flex gap-3 items-center">
+            <div class="w-10 h-10 rounded-xl bg-white/10 border border-white/20 backdrop-blur-lg flex items-center justify-center shadow-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="text-white">
+                    <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+                    <path d="m3.3 7 8.7 5 8.7-5" />
+                    <path d="M12 22V12" />
+                </svg>
+            </div>
+            <p class="text-white font-bold text-xl">{{ brandName }}</p>
+        </div>
+
+        <!-- EMBAIXO: Headline + Pills + Depoimento -->
+        <div class="mt-auto">
+
+            <h1 class="text-white text-5xl font-bold max-w-lg leading-tight">
+                {{ headline }}
+            </h1>
+
+            <p class="text-white/60 mt-4 text-base max-w-md">
+                {{ description }}
+            </p>
+
+            <!-- Pills -->
+            @if(pills.length > 0) {
+            <div class="flex flex-wrap gap-3 mt-8">
+                @for(pill of pills; track pill) {
+                <span class="px-3 py-1 rounded-full border border-white/20 bg-white/10 text-white/70 text-xs backdrop-blur-sm">
+                    {{ pill }}
+                </span>
+                }
+            </div>
+            }
+
+            <!-- Card de depoimento -->
+            @if(testimonials.length > 0) {
+            <div class="mt-8 p-5 rounded-2xl border border-white/15 bg-white/10 backdrop-blur-sm min-h-27.5">
+                <div [class.opacity-0]="!visible" [class.opacity-100]="visible"
+                    class="transition-opacity duration-400">
+                    <p class="text-white/80 text-sm leading-relaxed">
+                        "{{ currentTestimonial.quote }}"
+                    </p>
+                    <div class="flex items-center gap-3 mt-4">
+                        <div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center text-white text-xs font-bold shrink-0">
+                            {{ currentTestimonial.initials }}
+                        </div>
+                        <div>
+                            <p class="text-white text-sm font-medium">{{ currentTestimonial.name }}</p>
+                            <p class="text-white/50 text-xs">{{ currentTestimonial.role }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Indicadores -->
+            @if(testimonials.length > 1) {
+            <div class="flex gap-2 mt-4">
+                @for(t of testimonials; track $index) {
+                <button type="button" (click)="currentIndex = $index"
+                    class="h-1 rounded-full transition-all duration-300"
+                    [class.w-6]="currentIndex === $index"
+                    [class.bg-white]="currentIndex === $index"
+                    [class.w-2]="currentIndex !== $index"
+                    [class.bg-white/30]="currentIndex !== $index">
+                </button>
+                }
+            </div>
+            }
+            }
+
+        </div>
+
+    </div>
+
+</div>

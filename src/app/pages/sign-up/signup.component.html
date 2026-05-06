@@ -1,0 +1,27 @@
+<div class="min-h-screen flex">
+
+    <app-auth-panel class="flex md:w-1/2"
+        brandName="Lumen"
+        headline="Comece agora e leve seu time ao próximo nível."
+        description="Crie sua conta em segundos e tenha acesso a dashboards, automações e colaboração em tempo real."
+        [pills]="pills"
+        [testimonials]="testimonials">
+    </app-auth-panel>
+
+    <app-auth-form class="flex w-full md:w-1/2"
+        title="Crie sua conta no"
+        titleHighlight="Lumen"
+        subtitle="Preencha os dados abaixo para começar gratuitamente."
+        submitLabel="Criar conta"
+        [showNameField]="true"
+        [showConfirmPassword]="true"
+        [showRememberMe]="false"
+        footerText="Já tem conta?"
+        footerLinkLabel="Entrar"
+        footerLinkPath="/sign-in"
+        [loading]="loading"
+        [serverError]="serverError"
+        (formSubmit)="onSubmit($event)">
+    </app-auth-form>
+
+</div>
