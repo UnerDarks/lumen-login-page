@@ -1,59 +1,63 @@
-# LoginPage
+# Lumen — Login Page
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.9.
+Página de autenticação completa desenvolvida com **Angular 21** como projeto de estudo, simulando o fluxo de login de um produto SaaS real.
 
-## Development server
+## Telas
 
-To start a local development server, run:
+- **Sign In** — login com email e senha
+- **Sign Up** — cadastro com nome, email, senha e confirmação
+- **Forgot Password** — recuperação de senha com estado de sucesso
 
-```bash
-ng serve
+## Tecnologias
+
+- [Angular 21](https://angular.dev) com componentes standalone
+- [TypeScript](https://www.typescriptlang.org)
+- [Tailwind CSS v4](https://tailwindcss.com)
+- [Reactive Forms](https://angular.dev/guide/forms/reactive-forms) com validação completa
+- [RxJS](https://rxjs.dev) — BehaviorSubject para estado de autenticação
+- [pnpm](https://pnpm.io) como gerenciador de pacotes
+
+## Funcionalidades
+
+- Validação de formulário (campos obrigatórios, email, mínimo de caracteres, senhas iguais)
+- Toggle de visibilidade da senha
+- Loading state nos botões durante requisições
+- Banner de erro do servidor (ex: credenciais inválidas, email já cadastrado)
+- Carrossel de depoimentos com fade automático a cada 4 segundos
+- Layout responsivo dois colunas (painel de marca + formulário)
+- Lazy loading nas rotas
+- Componentes reutilizáveis — o mesmo `AuthPanel` e `AuthForm` servem para todas as páginas
+
+## Estrutura do projeto
+
+```
+src/app/
+├── core/
+│   └── services/
+│       └── auth.service.ts        # login, register, forgotPassword
+├── shared/
+│   └── components/
+│       ├── auth-panel/            # lado esquerdo reutilizável
+│       ├── auth-form/             # formulário reutilizável
+│       └── forgot-password-form/  # formulário de recuperação
+└── pages/
+    ├── sign-in/
+    ├── sign-up/
+    └── forgot-password/
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Como rodar
 
 ```bash
-ng generate component component-name
+# Instalar dependências
+pnpm install
+
+# Rodar em desenvolvimento
+pnpm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Acesse `http://localhost:4200`
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+**Usuário de teste:**
+- Email: `demo@lumen.com`
+- Senha: `senha123`
